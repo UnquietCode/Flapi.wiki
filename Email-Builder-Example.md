@@ -1,4 +1,4 @@
-The email builder showcases a few important concepts, including dynamic methods and minimum invocations. In the example, the user can build an email message by specifying the subject, body, recipient(s), etc. At least one sender and one recipient must be specified, though any number can be added.
+The email builder showcases a few important concepts, including dynamic methods and minimum invocations. In the example, the user can build an email message by specifying the subject, body, recipient(s), etc. At least one sender and one recipient must be specified, though any number can be added. There is one `last()` method which is `send()`, and this allows us to exit the descriptor to send the email message.
 
 The descriptor looks like this:
 ```java
@@ -55,3 +55,14 @@ The methods can be mapped to the following table listing their allowed invocatio
 </tr>
 </table>
 (where &#8734; is, for our purposes, MAX_INT)
+
+After generating the builder classes, we can use it like this:
+```java
+EmailMessage message = EmailGenerator.compose(new EmailHelperImpl())
+	.setSender("iamthewalrus@hotmail.com")
+	.addRecipient("unclebob@unquietcode.com")
+	.setSubject("Has you seen my bucket?")
+	.setBody("Dear sir,\nI was wondering, have you seen my bucket? It is small, metallic, somewhat used, " +
+			 "and slightly smells of fish. Please let me know if you have or do ever see it.\n\nThanks!")
+.send();
+```
