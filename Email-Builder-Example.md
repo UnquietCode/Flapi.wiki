@@ -22,8 +22,8 @@ The descriptor looks like this:
 The methods can be mapped to the following table listing their allowed invocations in the builder:
 <table>
 <tr>
- <td>**Method Name**</td>
- <td>**Invocations**</td>
+ <td><b>Method Name</b></td>
+ <td><b>Invocations</b></td>
 </tr>
 <tr>
  <td>setSubject(...)</td>
