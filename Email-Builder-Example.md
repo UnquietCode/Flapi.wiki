@@ -63,7 +63,7 @@ EmailMessage message = EmailGenerator.compose(new EmailHelperImpl())
 	.addRecipient("unclebob@unquietcode.com")
 	.setSubject("Has you seen my bucket?")
 	.setBody("Dear sir,\nI was wondering, have you seen my bucket? It is small, metallic, somewhat used, " +
-		"and slightly smells of fish. Please let me know if you have or do ever see it.\n\nThanks!")
+		 "and slightly smells of fish. Please let me know if you have or do ever see it.\n\nThanks!")
 .send();
 ```
 
