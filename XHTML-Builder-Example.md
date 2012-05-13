@@ -28,7 +28,7 @@ Implementing the `XHTMLHelper` isn't so bad in this case, because our actions mo
 
 ```java
 public class XHTMLHelperImpl implements XHTMLHelper {
-	final Document document;
+	private final Document document;
 
 	public XHTMLHelperImpl() {
 		try {
@@ -115,7 +115,7 @@ Here, a sample usage building an XML representation of a book library:
 			.endElement()
 			.startElement("book")
 				.addAttribute("ISBN", "978-0399533457")
-				.setValue("The Cloudspotter's Guide:")
+				.setValue("The Cloudspotter's Guide")
 			.endElement()
 		.endElement()
 	.done();
@@ -126,7 +126,7 @@ Which corresponds to the following output:
 <!--This is a list of books in my library.-->
 <books>
     <book ISBN="978-0375703768">House of Leaves</book>
-    <book ISBN="978-0399533457">The Cloudspotter's Guide:</book>
+    <book ISBN="978-0399533457">The Cloudspotter's Guide</book>
 </books>
 ```
 
@@ -158,3 +158,5 @@ Which outputs this list of movies:
     <VHS>Blow Dry</VHS>
 </movies>
 ```
+
+The full source is located under src/test in the examples package, accessible [here](https://github.com/UnquietCode/Flapi/tree/master/src/test/java/unquietcode/tools/flapi/examples/xhtml).
