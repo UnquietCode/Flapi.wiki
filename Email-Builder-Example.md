@@ -56,13 +56,15 @@ The methods can be mapped to the following table listing their allowed invocatio
 </table>
 (where &#8734; is, for our purposes, MAX_INT)
 
-After generating the builder classes, we can use it like this:
+After generating the builder classes and implementing the helpers, we can use it like this:
 ```java
 EmailMessage message = EmailGenerator.compose(new EmailHelperImpl())
 	.setSender("iamthewalrus@hotmail.com")
 	.addRecipient("unclebob@unquietcode.com")
 	.setSubject("Has you seen my bucket?")
 	.setBody("Dear sir,\nI was wondering, have you seen my bucket? It is small, metallic, somewhat used, " +
-			 "and slightly smells of fish. Please let me know if you have or do ever see it.\n\nThanks!")
+		"and slightly smells of fish. Please let me know if you have or do ever see it.\n\nThanks!")
 .send();
 ```
+
+The full example can be found [here](https://github.com/UnquietCode/Flapi/tree/master/src/test/java/unquietcode/tools/flapi/examples/email).
