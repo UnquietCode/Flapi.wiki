@@ -12,13 +12,24 @@ Methods have several ways of operating, based on their allowed invocations:
 * `once()` - alias for atMost(1)
 * `last()` - can be called exactly once, and will cause the block to return
 
-More about that `last()` method, every block must contain at least one of these. If not, an error will be thrown when the descriptor is built. This makes sense, as without a `last()` method your block would never be able to exit. Developers would be stuck in an infinite loop where all they could do was keep chaining more and more methods together!
+More about that `last()` method: every block must contain at least one of these. If not, an error will be thrown when the descriptor is built. This makes sense, as without a `last()` method your block would never be able to exit. Developers would be stuck in an infinite loop where all they could do was keep chaining more and more methods together!
 
 There are consequences to setting upper and lower limits on method invocations. Tracking the maximum invocations affects the generated builder by generating extra combinations of methods (one for each invocation). So, with `atMost(3)` you're actually adding three separate methods to your builder. These combinations increase factorially, which means just a handful of methods can produce thousands of classes! (Future versions may allow a more 'soft' checking of maximum invocations.)
 
 Likewise, the atLeast calls trigger a verification when a block exits that a method has been called the appropriate number of times. Check out the [EmailBuilder example](Email-Builder-Example) to see this behavior in action.
 
-# Descriptors in Action
+# Creating a Descriptor
+Every descriptor starts with a call to `Flapi.builder()`. This starts a fluent chain of methods which can be used to create your builder. The following list of methods operates on the top level Descriptor:
+* `setPackage(String)` - required, sets the name of the package for the generated builder classes
+* `setStartingMethodName(String)` - required, sets the starting method name for the builder (such as 'create') 
+* `setDescriptorName(String)` - required, sets the name of the top level descriptor block
+* `setReturnType(Class)` - required, sets the return type of the overall builder (can be set to `Void.class`)
+* `enableCondensedClassNames(boolean)` optional, forces generated classes to use shorter names
+* `addMethod(...)` - used to add a method to a block or descriptor
+* `startBlock(...)` - adds a block to the descriptor, or nested in an existing block
+* `addBlockChain(...)` - adds a block chain, which can be comprised of new or referenced blocks
+* `addBlockReference(...)` - adds a block to another block or block chain, referencing it by name
+
 You can check out any of the [Examples](Examples) for more information about how to use Flapi descriptors. If you have, then you might have noticed that the `DescriptorBuilder` itself looks strangely familiar. That's because the builder is created by Flapi for its own use! (This is akin to the way a compiler is bootstrapped and eventually made to compile itself.) That builder is fairly complex, and showcases some of the features of a Flapi descriptor.
 
 ```java
