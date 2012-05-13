@@ -5,3 +5,5 @@ Current examples, with some additional information:
 * [Email Builder](Email-Builder-Example)
 * [Calculator](Calculator-Example)
 * [XHTML Builder](XHTML-Builder-Example)
+
+Did you know that Flapi's `DescriptorBuilder` is itself created with Flapi? Look halfway down [this page](Getting-Started) for the descriptor code.
