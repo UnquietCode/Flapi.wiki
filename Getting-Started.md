@@ -19,7 +19,7 @@ There are consequences to setting upper and lower limits on method invocations. 
 Likewise, the atLeast calls trigger a verification when a block exits that a method has been called the appropriate number of times. Check out the [EmailBuilder example](Email-Builder-Example) to see this behavior in action.
 
 # Creating a Descriptor
-Every descriptor starts with a call to `Flapi.builder()`. This starts a fluent chain of methods which can be used to create your builder. The following list of methods operates on the top level Descriptor:
+Every descriptor starts with a call to `Flapi.builder()`. This starts a fluent chain of methods which can be used to create your builder. The following list of methods can be used:
 * `setPackage(String)` - required, sets the name of the package for the generated builder classes
 * `setStartingMethodName(String)` - required, sets the starting method name for the builder (such as 'create') 
 * `setDescriptorName(String)` - required, sets the name of the top level descriptor block
