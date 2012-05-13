@@ -23,6 +23,43 @@ The descriptor:
 
 We have one block, called `Element`. Each element can have any number of elements inside of it, just as in XML. We can provide text values of the element once, any number of attributes, and any number of comments.
 
+Implementing the `XHTMLHelper` isn't so bad in this case, because our actions more or less mirror what we would call on the normal objects.
+
+```java
+	final Document document;
+
+	public XHTMLHelperImpl() {
+		try {
+			document = DocumentBuilderFactory.newInstance().newDocumentBuilder().newDocument();
+		} catch (Exception ex) {
+			throw new RuntimeException(ex);
+		}
+	}
+
+	@Override
+	public Document _getReturnValue() {
+		return document;
+	}
+
+	@Override
+	public void done() {
+		// nothing
+	}
+
+	@Override
+	public void startElement(String tagName, ObjectWrapper<ElementHelper> _helper1) {
+		Element element = document.createElement(tagName);
+		document.appendChild(element);
+		_helper1.set(new ElementHelperImpl(element));
+	}
+
+
+	@Override
+	public void addComment(String comment) {
+		document.appendChild(document.createComment(comment));
+	}
+```
+
 Here, a sample usage building an XML representation of a book library:
 ```java
 	Document doc = XHTMLGenerator.createDocument(new XHTMLHelperImpl())
