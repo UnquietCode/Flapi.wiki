@@ -19,4 +19,38 @@ The descriptor looks like this:
 	.build()
 ```
 
-The methods can be mapped to this table listing their allowed invocations in the builder:
+The methods can be mapped to the following table listing their allowed invocations in the builder:
+<table>
+<tr>
+ <td>Method Name</td>
+ <td>Invocations</td>
+</tr>
+<tr>
+ <td>setSubject(...)</td>
+ <td>[0,1]</td>
+</tr>
+<tr>
+ <td>addRecipient(...)</td>
+ <td>[1,&#8734;)</td>
+</tr>
+<tr>
+ <td>setSender(...)</td>
+ <td>[1,&#8734;)</td>
+</tr>
+<tr>
+ <td>addCC(...)</td>
+ <td>[0,&#8734;)</td>
+</tr>
+<tr>
+ <td>addBCC(...)</td>
+ <td>[0,&#8734;)</td>
+</tr>
+<tr>
+ <td>setBody(...)</td>
+ <td>[0,1]</td>
+</tr>
+<tr>
+ <td>addAttachment(...)</td>
+ <td>[0,&#8734;)</td>
+</tr>
+</table>
