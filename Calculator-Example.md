@@ -2,24 +2,24 @@ Let's build a calculator! Using the built-in `BigInteger` class we can easily co
 
 ```java
 Descriptor descriptor = Flapi.builder()
-		.setDescriptorName("Calculator")
-		.setPackage("unquietcode.tools.flapi.examples.calculator.builder")
-		.setReturnType(ObjectWrapper.class)
-		.enableCondensedClassNames(true)
-		.setStartingMethodName("begin")
+	.setDescriptorName("Calculator")
+	.setPackage("unquietcode.tools.flapi.examples.calculator.builder")
+	.setReturnType(ObjectWrapper.class)
+	.enableCondensedClassNames(true)
+	.setStartingMethodName("begin")
 
-		.startBlock("Calculation", "$(int startingValue)").last()
-			.addMethod("plus(int value)").any()
-			.addMethod("minus(int value)").any()
-			.addMethod("times(int value)").any()
-			.addMethod("divide(int value)").any()
-			.addMethod("power(int value)").any()
-			.addMethod("mod(int value)").any()
-			.addMethod("abs()").any()
+	.startBlock("Calculation", "$(int startingValue)").last()
+		.addMethod("plus(int value)").any()
+		.addMethod("minus(int value)").any()
+		.addMethod("times(int value)").any()
+		.addMethod("divide(int value)").any()
+		.addMethod("power(int value)").any()
+		.addMethod("mod(int value)").any()
+		.addMethod("abs()").any()
 
-			.addMethod("equals()").last()
-		.endBlock()
-	.build();
+		.addMethod("equals()").last()
+	.endBlock()
+.build();
 ```
 
 The return type is set to `ObjectWrapper` because we need an immutable reference to hold on to, but the `BigInteger` class is itself immutable (math operations return a new object).
