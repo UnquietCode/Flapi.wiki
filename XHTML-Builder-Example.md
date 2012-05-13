@@ -121,7 +121,7 @@ Here, a sample usage building an XML representation of a book library:
 	.done();
 ```
 
-Which corresponds to the following output:
+Which corresponds to the following output when the document is written to a stream:
 ```xml
 <!--This is a list of books in my library.-->
 <books>
@@ -149,7 +149,7 @@ Now, it is certainly not required that each method be called in a chain. Every m
 	printDocument(doc);
 ```
 
-Which outputs this document:
+Which creates this document:
 ```xml
 <!--This is a list of movies in my library.-->
 <movies>
