@@ -26,6 +26,7 @@ We have one block, called `Element`. Each element can have any number of element
 Implementing the `XHTMLHelper` isn't so bad in this case, because our actions more or less mirror what we would call on the normal objects.
 
 ```java
+public class XHTMLHelperImpl implements XHTMLHelper {
 	final Document document;
 
 	public XHTMLHelperImpl() {
@@ -58,6 +59,8 @@ Implementing the `XHTMLHelper` isn't so bad in this case, because our actions mo
 	public void addComment(String comment) {
 		document.appendChild(document.createComment(comment));
 	}
+}
+
 ```
 
 Here, a sample usage building an XML representation of a book library:
