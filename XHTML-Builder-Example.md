@@ -23,7 +23,7 @@ Builders are well suited for working with nested operations, and Flapi provides 
 
 We have one block, called `Element`. Each element can have any number of elements inside of it, just as in XML. We can provide text values of the element once, any number of attributes, and any number of comments.
 
-### The Helper
+### The Helpers
 Implementing the `XHTMLHelper` isn't so bad in this case, because our actions more or less mirror what we would call on the normal objects. All we need to do is keep track of our top level document, and add elements and comments as needed.
 
 ```java
