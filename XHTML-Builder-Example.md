@@ -63,7 +63,7 @@ public class XHTMLHelperImpl implements XHTMLHelper {
 }
 ```
 
-Likewise, the `ElementHelper` can be implemented simply by keeping track of an `Element` object and calling the appropriate methods on it. This is the ideal case for a builder--wrapping an existing object's functionality.
+Likewise, the `ElementHelper` can be implemented simply by keeping track of an `Element` object and calling the appropriate methods on it. This is the ideal case for a builder&mdash;wrapping an existing object's functionality.
 
 ```java
 public class ElementHelperImpl implements ElementHelper {
@@ -149,7 +149,7 @@ Now, it is certainly not required that each method be called in a chain. Every m
 	printDocument(doc);
 ```
 
-Which creates this document:
+This creates this document:
 ```xml
 <!--This is a list of movies in my library.-->
 <movies>
