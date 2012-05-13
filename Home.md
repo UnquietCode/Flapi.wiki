@@ -3,7 +3,7 @@ Welcome! From here you learn how to start using Flapi.
 ## What is it?
 Flapi is a fluent API generator for Java. Fluent builders allow developers to more easily interact with your code, using a syntax more akin to natural language. See **this and this article** for more information.
 
-**Remember:* Flapi is still a beta! Be gentle, and please help the project by testing and reporting bugs.
+**Remember:** Flapi is still a beta! Be gentle, and please help the project by testing and reporting bugs.
 
 ## [Getting Started](https://github.com/UnquietCode/Flapi/wiki/Getting-Started)
 
