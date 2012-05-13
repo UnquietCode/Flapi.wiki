@@ -149,7 +149,7 @@ Now, it is certainly not required that each method be called in a chain. Every m
 	printDocument(doc);
 ```
 
-This creates this document:
+...which creates this document:
 ```xml
 <!--This is a list of movies in my library.-->
 <movies>
