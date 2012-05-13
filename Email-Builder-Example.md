@@ -10,7 +10,7 @@ The descriptor looks like this:
 
 		.addMethod("setSubject(String subject)").once()
 		.addMethod("addRecipient(String emailAddress)").atLeast(1)
-		.addMethod("setSender(String emailAddress)").atLeast(1)
+		.addMethod("setSender(String emailAddress)").between(1,1)
 		.addMethod("addCC(String emailAddress)").any()
 		.addMethod("addBCC(String emailAddress)").any()
 		.addMethod("setBody(String text)").once()
@@ -35,7 +35,7 @@ The methods can be mapped to the following table listing their allowed invocatio
 </tr>
 <tr>
  <td>setSender(...)</td>
- <td>[1,&#8734;)</td>
+ <td>[1,1]</td>
 </tr>
 <tr>
  <td>addCC(...)</td>
@@ -66,5 +66,7 @@ EmailMessage message = EmailGenerator.compose(new EmailHelperImpl())
 		 "and slightly smells of fish. Please let me know if you have or do ever see it.\n\nThanks!")
 .send();
 ```
+
+Note that if we failed to call either `setSender(...)` or `addRecipient(...)` then when the `send()` method was called we would have triggered a `MinimumInvocationsException`. This is a result of using the `atLeast(1)` method qualifier. Further, after calling `setSender(...)` the method would no longer be present in the API. This behavior is immediately recognizable when using code completion.
 
 The full example can be found [here](https://github.com/UnquietCode/Flapi/tree/master/src/test/java/unquietcode/tools/flapi/examples/email).
