@@ -78,18 +78,18 @@ You can check out any of the [Examples](Examples) for more information about how
 # Summary
 Phew, that was a mouthful! Let's summarize:
 * Descriptor
-** is itself a block
-** contains blocks and methods
+    * is itself a block
+    * contains blocks and methods
 * Block
-** contains blocks and methods
-** has a method which is its constructor within the parent context
-*** means that a block too can have invocation restrictions
-** can be referenced in the `addBlockReference(...)` methods later without having to redefine
+    * contains blocks and methods
+    * has a method which is its constructor within the parent context
+        * means that a block too can have invocation restrictions
+    * can be referenced in the `addBlockReference(...)` methods later without having to redefine
 * Method
-** can return to the same block, or return to the parent block
-*** can also register an invocation towards some maximum, which moves horizontally to  a new interface
-** can add block chains to create a sequence of blocks to pass through before completing (or continuing to the block in the case of a block constructor)
+    * can return to the same block, or return to the parent block
+        * can also register an invocation towards some maximum, which moves horizontally to  a new interface
+    * can add block chains to create a sequence of blocks to pass through before completing (or continuing to the block in the case of a block constructor)
 * Invocation Tracking
-** atLeast checks a block when it exits through a last method (throws a `MinimumInvocationsException`)
-** atMost is built into the descriptor
-** you should limit the number of atMost/once/between methods in a block, as adding too many can create a massive number of generated classes
+    * atLeast checks a block when it exits through a last method (throws a `MinimumInvocationsException`)
+    * atMost is built into the descriptor
+    * you should limit the number of atMost/once/between methods in a block, as adding too many can create a massive number of generated classes
