@@ -22,8 +22,8 @@ The descriptor looks like this:
 The methods can be mapped to the following table listing their allowed invocations in the builder:
 <table>
 <tr>
- <td>Method Name</td>
- <td>Invocations</td>
+ <td>**Method Name**</td>
+ <td>**Invocations**</td>
 </tr>
 <tr>
  <td>setSubject(...)</td>
@@ -54,3 +54,4 @@ The methods can be mapped to the following table listing their allowed invocatio
  <td>[0,&#8734;)</td>
 </tr>
 </table>
+(where &#8734; is, for our purposes, MAX_INT)
