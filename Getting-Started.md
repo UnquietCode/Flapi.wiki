@@ -3,7 +3,7 @@ Flapi builds what is called a **descriptor**, which it then uses to build the Ja
 
 A method or a block can also include a **block chain**. These are used to attach new or existing blocks to a method (or block constructor), providing a simple chaining mechanism. A block chain must be passed through before the block itself is reached, or the method returns to its parent block.
 
-Flapi also creates *helper* interfaces, which the user can implement to support the builders. As methods are called on the builders, they are called on the helpers. This means, for example, that as the builders transition between blocks their underlying objects can be created and maintained. The initial helper implementation is responsible for instantiating the other helpers, and so Flapi relies of them having been implemented by the user.
+Flapi also creates **helper** interfaces, which the user can implement to support the builders. As methods are called on the builders, they are called on the helpers. This means, for example, that as the builders transition between blocks their underlying objects can be created and maintained. The initial helper implementation is responsible for instantiating the other helpers, and so Flapi relies of them having been implemented by the user.
 
 # Invocation Tracking
 Methods have several ways of operating, based on their allowed invocations:
