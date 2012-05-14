@@ -1,9 +1,9 @@
 Several example descriptors with their use are included with the project. You can find them in the src/test directory under the unquietcode.tools.flapi.examples package.
 
 Current examples, with some additional information:
-* [Pizza Builder](Pizza-Builder-Example)
-* [Email Builder](Email-Builder-Example)
-* [Calculator](Calculator-Example)
-* [XHTML Builder](XHTML-Builder-Example)
+* [Pizza Builder](Pizza-Builder-Example) - showcases automatically disappearing methods
+* [Email Builder](Email-Builder-Example) - showcases minimum invocation tracking
+* [Calculator](Calculator-Example) - a simple builder, and a wrapper class for using it
+* [XHTML Builder](XHTML-Builder-Example) - showcases nested blocks
 
 Did you know that Flapi's `DescriptorBuilder` is itself created with Flapi? Look halfway down [this page](Getting-Started) for the descriptor code.
