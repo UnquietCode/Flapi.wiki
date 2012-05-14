@@ -9,7 +9,7 @@ Flapi is a fluent API generator for Java. Fluent builders allow developers to mo
 
 ## [Examples](https://github.com/UnquietCode/Flapi/wiki/Examples)
 
-## [Blog Post](http://www.unquietcode.com/flapi)
+## [Blog Post](http://www.unquietcode.com/blog/2012/software/introducing-flapi)
 
 ## Problems?
 Use the [issue tracker](https://github.com/UnquietCode/Flapi/issues) to report problems encountered. Remember, this is still a beta.
