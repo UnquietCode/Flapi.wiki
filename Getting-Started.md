@@ -3,6 +3,8 @@ Flapi builds what is called a **descriptor**, which it then uses to build the Ja
 
 A method or a block can also include a **block chain**. These are used to attach new or existing blocks to a method (or block constructor), providing a simple chaining mechanism. A block chain must be passed through before the block itself is reached, or the method returns to its parent block.
 
+Flapi also creates *helper* interfaces, which the user can implement to support the builders. As methods are called on the builders, they are called on the helpers. This means, for example, that as the builders transition between blocks their underlying objects can be created and maintained. The initial helper implementation is responsible for instantiating the other helpers, and so Flapi relies of them having been implemented by the user.
+
 # Invocation Tracking
 Methods have several ways of operating, based on their allowed invocations:
 * `any()` - can be called any number of times
@@ -86,6 +88,11 @@ You can check out any of the [Examples](Examples) for more information about how
 
 ```
 
+# Implementing the Helpers
+As mentioned, Flapi creates only the interfaces for the helpers. The next step is to implement these in such a way as to support the behavior of your builder. This means, primarily, that you must assist in instantiating any helpers needed and store them in the `ObjectWrapper` method parameters provided. However, any other logic and behavior is entirely up to the developer. It is possible to create any number of implementations based on the helper interfaces, supporting various behaviors using the same builder interfaces.
+
+If you decide to modify your descriptor later, the *Helper interfaces will be updated. Your implementations will therefore have to change, but the existing work, the logic behind your builder, is entirely preserved. Upgrades are a snap!
+
 # Summary
 Phew, that was a mouthful! Let's summarize:
 * Descriptor
@@ -100,6 +107,10 @@ Phew, that was a mouthful! Let's summarize:
     * can return to the same block, or return to the parent block
         * can also register an invocation towards some maximum, which moves horizontally to  a new interface
     * can add block chains to create a sequence of blocks to pass through before completing (or continuing to the block in the case of a block constructor)
+* Helpers
+    * interfaces which are generated to support the builder's behavior
+    * while the interfaces are generated, the implementations are your own
+        * they can do anything you want, but you don't control how and when their methods are invoked
 * Invocation Tracking
     * atLeast checks a block when it exits through a last method (throws a `MinimumInvocationsException`)
     * atMost is built into the descriptor
