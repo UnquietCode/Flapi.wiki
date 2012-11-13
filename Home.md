@@ -6,32 +6,35 @@ Flapi is a fluent API generator for Java. Fluent builders allow developers to mo
 Flapi is now a stable release, with all of the important features implemented. Please help the project by testing and reporting bugs, either on GitHub or JIRA.
 
 ## [Getting Started](https://github.com/UnquietCode/Flapi/wiki/Getting-Started)
-You can grab the latest jar from [the repository](https://github.com/UnquietCode/Flapi/tree/master/lib).
+You can grab the latest jar from [the repository](https://github.com/UnquietCode/Flapi/tree/master/lib)
+directly.
 
-If you are using Maven you can also use the following repository and dependency to your POM file:
+Or, if you are using Maven you can also include the following repository and dependency in your POM file:
 ```
 <repositories>
   <repository>
-		<id>uqc</id>
-		<name>UnquietCode Repository</name>
-		<url>http://www.unquietcode.com/maven/releases</url>
-	</repository>
+    <id>uqc</id>
+    <name>UnquietCode Repository</name>
+    <url>http://www.unquietcode.com/maven/releases</url>
+  </repository>
 </repositories>
 
 ...
 
 <dependency>
-    <groupId>unquietcode.tools.flapi</groupId>
-    <artifactId>flapi</artifactId>
-    <version>0.2</version>
+  <groupId>unquietcode.tools.flapi</groupId>
+  <artifactId>flapi</artifactId>
+  <version>0.2</version>
 </dependency>
 ```
 
 ## What's New?
 Version 0.2 is out and includes bugfixes, a rearchitecture of the underlying code generation logic, and a few
 changes to the API. New features include multiple return values and implicit terminals. See the
-[Release Notes](https://github.com/UnquietCode/Flapi/wiki/v0_2) for the full details. As well, the [House Builder example](https://github.com/UnquietCode/Flapi/wiki/House-Builder-Example) 
+[Release Notes](https://github.com/UnquietCode/Flapi/wiki/v0_2) for the full details. The [House Builder example](https://github.com/UnquietCode/Flapi/wiki/House-Builder-Example) 
 demonstrates both implicit terminals and returning multiple values.
+
+As well, the 'support' classes are now written out alongside the descriptors, which means that Flapi is no longer required as a runtime dependency when using your generated builders. (yay!)
 
 ## [Examples](https://github.com/UnquietCode/Flapi/wiki/Examples)
 Many helpful examples are included on the wiki, corresponding to examples and tests in the src/test directory.
@@ -40,7 +43,8 @@ Many helpful examples are included on the wiki, corresponding to examples and te
 The original blog post describing Flapi.
 
 ## Problems?
-Use the [issue tracker](https://github.com/UnquietCode/Flapi/issues) to report problems encountered. Remember, this is still a beta.
+Use the [issue tracker](https://github.com/UnquietCode/Flapi/issues) to report problems encountered or new
+feature requests.
 
 ## Contributing
 Feel free to fork the project and fiddle around! Submit pull requests to improve the code. Create issues to help support the project.
