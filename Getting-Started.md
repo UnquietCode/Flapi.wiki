@@ -8,11 +8,12 @@ Flapi also creates **helper** interfaces, which the user can implement to suppor
 # Invocation Tracking
 Methods have several ways of operating, based on their allowed invocations:
 * `any()` - can be called any number of times
-* `atLeast(x)` - must be called at least x number of times
-* `atMost(x)` - can be called at most x number of times
-* `between(x,y)` - must be called at least x times and at most y times.
-* `once()` - alias for atMost(1)
+* `exactly(int x)` - must be called exactly x times
+* `atLeast(int x)` - must be called at least x number of times
+* `atMost(int x)` - can be called at most x number of times
+* `between(int x, int y)` - must be called at least x times and at most y times.
 * `last()` - can be called exactly once, and will cause the block to return
+* `last(Class c)` - can be called exactly once, and will return an object of type c
 
 More about that `last()` method: every block must contain at least one of these. If not, an error will be thrown when the descriptor is built. This makes sense, as without a `last()` method your block would never be able to exit. Developers would be stuck in an infinite loop where all they could do was keep chaining more and more methods together!
 
@@ -23,10 +24,10 @@ Likewise, the atLeast calls trigger a verification when a block exits that a met
 # Creating a Descriptor
 Every descriptor starts with a call to `Flapi.builder()`. This starts a fluent chain of methods which can be used to create your builder. The following list of methods can be used:
 * `setPackage(String)` - required, sets the name of the package for the generated builder classes
-* `setStartingMethodName(String)` - required, sets the starting method name for the builder (such as 'create') 
+* `setStartingMethodName(String)` - sets the starting method name for the builder (defaults to 'create') 
 * `setDescriptorName(String)` - required, sets the name of the top level descriptor block
-* `setReturnType(Class)` - required, sets the return type of the overall builder (can be set to `Void.class`)
-* `enableCondensedClassNames(boolean)` optional, forces generated classes to use shorter names
+* `setReturnType(Class)` - sets the return type of the overall builder (defaults to `Void.class`)
+* `enableCondensedClassNames()` optional, forces generated classes to use shorter names
 * `addMethod(...)` - used to add a method to a block or descriptor
 * `startBlock(...)` - adds a block to the descriptor, or nested in an existing block
 * `addBlockChain(...)` - adds a block chain, which can be comprised of new or referenced blocks
@@ -35,57 +36,55 @@ Every descriptor starts with a call to `Flapi.builder()`. This starts a fluent c
 You can check out any of the [Examples](Examples) for more information about how to use Flapi descriptors. If you have, then you might have noticed that the `DescriptorBuilder` itself looks strangely familiar. That's because the builder is created by Flapi for its own use! (This is akin to the way a compiler is bootstrapped and eventually made to compile itself.) That builder is fairly complex, and showcases some of the features of a Flapi descriptor.
 
 ```java
-	Descriptor builder =
-		DescriptorGenerator.create(new DescriptorHelperImpl())
-			.setPackage("unquietcode.tools.flapi.builder")
-			.setStartingMethodName("create")
-			.setDescriptorName("Descriptor")
-			.setReturnType(Descriptor.class)
-			.enableCondensedClassNames(false)
+Descriptor builder =
+	DescriptorGenerator.create(new DescriptorHelperImpl())
+		.setPackage("unquietcode.tools.flapi.builder")
+		.setStartingMethodName("create")
+		.setDescriptorName("Descriptor")
 
-			.addMethod("setPackage(String packageName)").between(1,1)
-			.addMethod("setDescriptorName(String descriptorName)").between(1,1)
-			.addMethod("setStartingMethodName(String methodName)").once()
-			.addMethod("setReturnType(Class returnType)").between(1,1)
-			.addMethod("enableCondensedClassNames(boolean value)").once()
-			.addMethod("build()").last()
+		.addMethod("setPackage(String packageName)").exactly(1)
+		.addMethod("setDescriptorName(String descriptorName)").exactly(1)
+		.addMethod("setStartingMethodName(String methodName)").atMost(1)
+		.addMethod("setReturnType(Class returnType)").atMost(1)
+		.addMethod("enableCondensedClassNames()").atMost(1)
+		.addMethod("build()").last(Descriptor.class)
 
-			.startBlock("Method", "addMethod(String methodSignature)").any()
-				.addMethod("once()").last()
-				.addMethod("any()").last()
-				.addMethod("last()").last()
-				.addMethod("atLeast(int num)").last()
-				.addMethod("atMost(int num)").last()
-				.addMethod("between(int atLeast, int atMost)").last()
+		.startBlock("Method", "addMethod(String methodSignature)").any()
+			.addMethod("exactly(int num)").last()
+			.addMethod("any()").last()
+			.addMethod("last()").last()
+			.addMethod("last(Class returnType)").last()
+			.addMethod("atLeast(int num)").last()
+			.addMethod("atMost(int num)").last()
+			.addMethod("between(int atLeast, int atMost)").last()
 
-				.startBlock("BlockChain", "addBlockChain()").once()
-					.addMethod("addBlockReference(String blockName)").last()
-					.addBlockReference("Block", "startBlock(String blockName)").last()
-					.addBlockReference("BlockChain", "addBlockChain()").once()
-				.endBlock()
+			.startBlock("BlockChain", "addBlockChain()").atMost(1)
+				.addMethod("addBlockReference(String blockName)").last()
+				.addBlockReference("Block", "startBlock(String blockName)").last()
+				.addBlockReference("BlockChain", "addBlockChain()").atMost(1)
 			.endBlock()
+		.endBlock()
 
-			.startBlock("Block", "startBlock(String blockName, String methodSignature)")
-				.addBlockChain()
-					.addBlockReference("Method")
-				.any()
+		.startBlock("Block", "startBlock(String blockName, String methodSignature)")
+			.addBlockChain()
+				.addBlockReference("Method")
+			.any()
 
-				.addMethod("addBlockReference(String blockName, String methodSignature)")
-					.addBlockChain().addBlockReference("Method")
-				.any()
+			.addMethod("addBlockReference(String blockName, String methodSignature)")
+				.addBlockChain().addBlockReference("Method")
+			.any()
 
-				.addBlockReference("Method", "addMethod(String methodSignature)").any()
+			.addBlockReference("Method", "addMethod(String methodSignature)").any()
 
-				.addBlockReference("Block", "startBlock(String blockName, String methodSignature)")
-					.addBlockChain().addBlockReference("Method")
-				.any()
+			.addBlockReference("Block", "startBlock(String blockName, String methodSignature)")
+				.addBlockChain().addBlockReference("Method")
+			.any()
 
-				.addMethod("endBlock()").last()
-			.endBlock()
+			.addMethod("endBlock()").last()
+		.endBlock()
 
-		.build()
-	;
-
+	.build()
+;
 ```
 
 # Implementing the Helpers
@@ -103,6 +102,12 @@ Phew, that was a mouthful! Let's summarize:
     * has a method which is its constructor within the parent context
         * means that a block too can have invocation restrictions
     * can be referenced in the `addBlockReference(...)` methods later without having to redefine
+* BlockChain
+	* block which must be passed through before entering the current block or method
+	* can use an anonymous block or a BlockReference
+* BlockReference
+	* a reference to a previously created block
+	* the order does not matter, but the block must exist somewhere or else an error is thrown
 * Method
     * can return to the same block, or return to the parent block
         * can also register an invocation towards some maximum, which moves horizontally to  a new interface

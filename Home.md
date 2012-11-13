@@ -3,14 +3,25 @@ Welcome! From here you learn how to start using Flapi.
 ## What is it?
 Flapi is a fluent API generator for Java. Fluent builders allow developers to more easily interact with your code, using a syntax more akin to natural language. See [these](http://www.unquietcode.com/blog/2011/programming/using-generics-to-build-fluent-apis-in-java) [articles](http://martinfowler.com/bliki/FluentInterface.html) for more information.
 
-**Remember:** Flapi is still a beta! Be gentle, and please help the project by testing and reporting bugs.
+Flapi is now a stable release, with all of the important features implemented. Please help the project by testing and reporting bugs, either on GitHub or JIRA.
 
 ## [Getting Started](https://github.com/UnquietCode/Flapi/wiki/Getting-Started)
-You can grab the latest jar from [the repository](https://github.com/UnquietCode/Flapi/tree/master/lib). Requires com.sun.codemodel version 2.2 as a runtime dependency. I'll be setting up a maven repository soon.
+You can grab the latest jar from [the repository](https://github.com/UnquietCode/Flapi/tree/master/lib).
+
+If you are using Maven you can also use the following repository and dependency in your POM file:
+** MAVEN **
+
+## What's New?
+Version 0.2 is out and includes bugfixes, a rearchitecture of the underlying code generation logic, and a few
+changes to the API. New features include multiple return values and implicit terminals. See the
+[Release Notes](v0_2) for the full details. As well, the [House Builder example](House-Builder-Example) 
+demonstrates both implicit terminals and returning multiple values.
 
 ## [Examples](https://github.com/UnquietCode/Flapi/wiki/Examples)
+Many helpful examples are included on the wiki, corresponding to examples and tests in the src/test directory.
 
 ## [Blog Post](http://www.unquietcode.com/blog/2012/software/introducing-flapi)
+The original blog post describing Flapi.
 
 ## Problems?
 Use the [issue tracker](https://github.com/UnquietCode/Flapi/issues) to report problems encountered. Remember, this is still a beta.

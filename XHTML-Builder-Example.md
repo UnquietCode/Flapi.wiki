@@ -2,23 +2,24 @@ Builders are well suited for working with nested operations, and Flapi provides 
 
 ### The Descriptor
 ```java
+Descriptor builder =
 	DescriptorGenerator.create(new DescriptorHelperImpl())
 		.setPackage("unquietcode.tools.flapi.examples.xhtml.builder")
 		.setStartingMethodName("createDocument")
 		.setDescriptorName("XHTML")
-		.setReturnType(Document.class)
 
 		.addMethod("addComment(String comment)").any()
-		.addMethod("done()").last()
+		.addMethod("done()").last(Document.class)
 
 		.startBlock("Element", "startElement(String tagName)").any()
-			.addMethod("setValue(String value)").once()
+			.addMethod("setValue(String value)").atMost(1)
 			.addMethod("addAttribute(String key, String value)").any()
 			.addMethod("addComment(String comment)").any()
 			.addMethod("endElement()").last()
 			.addBlockReference("Element", "startElement(String tagName)").any()
 		.endBlock()
 	.build()
+;
 ```
 
 We have one block, called `Element`. Each element can have any number of elements inside of it, just as in XML. We can provide text values of the element once, any number of attributes, and any number of comments.
@@ -28,7 +29,7 @@ Implementing the `XHTMLHelper` isn't so bad in this case, because our actions mo
 
 ```java
 public class XHTMLHelperImpl implements XHTMLHelper {
-	private final Document document;
+	final Document document;
 
 	public XHTMLHelperImpl() {
 		try {
@@ -39,13 +40,8 @@ public class XHTMLHelperImpl implements XHTMLHelper {
 	}
 
 	@Override
-	public Document _getReturnValue() {
+	public Document done() {
 		return document;
-	}
-
-	@Override
-	public void done() {
-		// nothing
 	}
 
 	@Override

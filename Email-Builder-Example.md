@@ -2,21 +2,22 @@ The email builder showcases a few important concepts, including dynamic methods 
 
 The descriptor looks like this:
 ```java
+Descriptor builder =
 	DescriptorGenerator.create(new DescriptorHelperImpl())
 		.setPackage("unquietcode.tools.flapi.examples.email.builder")
 		.setStartingMethodName("compose")
 		.setDescriptorName("Email")
-		.setReturnType(EmailMessage.class)
 
-		.addMethod("setSubject(String subject)").once()
+		.addMethod("subject(String subject)").atMost(1)
 		.addMethod("addRecipient(String emailAddress)").atLeast(1)
-		.addMethod("setSender(String emailAddress)").between(1,1)
+		.addMethod("sender(String emailAddress)").exactly(1)
 		.addMethod("addCC(String emailAddress)").any()
 		.addMethod("addBCC(String emailAddress)").any()
-		.addMethod("setBody(String text)").once()
+		.addMethod("body(String text)").atMost(1)
 		.addMethod("addAttachment(java.io.File file)").any()
-		.addMethod("send()").last()
+		.addMethod("send()").last(EmailMessage.class)
 	.build()
+;
 ```
 
 The methods can be mapped to the following table listing their allowed invocations in the builder:
@@ -26,7 +27,7 @@ The methods can be mapped to the following table listing their allowed invocatio
  <td><b>Invocations</b></td>
 </tr>
 <tr>
- <td>setSubject(...)</td>
+ <td>subject(...)</td>
  <td>[0,1]</td>
 </tr>
 <tr>
@@ -34,7 +35,7 @@ The methods can be mapped to the following table listing their allowed invocatio
  <td>[1,&#8734;)</td>
 </tr>
 <tr>
- <td>setSender(...)</td>
+ <td>sender(...)</td>
  <td>[1,1]</td>
 </tr>
 <tr>
@@ -46,7 +47,7 @@ The methods can be mapped to the following table listing their allowed invocatio
  <td>[0,&#8734;)</td>
 </tr>
 <tr>
- <td>setBody(...)</td>
+ <td>body(...)</td>
  <td>[0,1]</td>
 </tr>
 <tr>
@@ -59,14 +60,14 @@ The methods can be mapped to the following table listing their allowed invocatio
 After generating the builder classes and implementing the helpers, we can use it like this:
 ```java
 EmailMessage message = EmailGenerator.compose(new EmailHelperImpl())
-	.setSender("iamthewalrus@hotmail.com")
+	.sender("iamthewalrus@hotmail.com")
 	.addRecipient("unclebob@unquietcode.com")
-	.setSubject("Has you seen my bucket?")
-	.setBody("Dear sir,\nI was wondering, have you seen my bucket? It is small, metallic, somewhat used, " +
-		 "and slightly smells of fish. Please let me know if you have or do ever see it.\n\nThanks!")
+	.subject("Has you seen my bucket?")
+	.body("Dear sir,\nI was wondering, have you seen my bucket? It is small, metallic, somewhat used, " +
+		  "and slightly smells of fish. Please let me know if you have or do ever see it.\n\nThanks!")
 .send();
 ```
 
-Note that if we failed to call either `setSender(...)` or `addRecipient(...)` then when the `send()` method was called we would have triggered a `MinimumInvocationsException`. This is a result of using the `atLeast(1)` method qualifier. Further, after calling `setSender(...)` the method would no longer be present in the API. This behavior is immediately recognizable when using code completion.
+Note that if we failed to call either `sender(...)` or `addRecipient(...)` then when the `send()` method was called we would have triggered a `MinimumInvocationsException`. This is a result of using the `atLeast(1)` method qualifier. Further, after calling `sender(...)` the method would no longer be present in the API. This behavior is immediately recognizable when using code completion.
 
 The full example can be found [here](https://github.com/UnquietCode/Flapi/tree/master/src/test/java/unquietcode/tools/flapi/examples/email).

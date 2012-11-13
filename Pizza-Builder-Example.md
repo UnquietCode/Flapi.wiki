@@ -2,17 +2,18 @@ The Pizza Builder, though a bit contrived, is useful in showcasing a simple buil
 
 The descriptor:
 ```java
+Descriptor builder =
 	DescriptorGenerator.create(new DescriptorHelperImpl())
 		.setPackage("unquietcode.tools.flapi.examples.pizza.builder")
 		.setStartingMethodName("makePizza")
 		.setDescriptorName("Pizza")
-		.setReturnType(Pizza.class)
-	
-		.addMethod("addSauce(unquietcode.tools.flapi.examples.pizza.DisappearingPizzaExample.SauceType sauceType)").once()
-		.addMethod("addCheese()").once()
+
+		.addMethod("addSauce(unquietcode.tools.flapi.examples.pizza.DisappearingPizzaExample.SauceType sauceType)").atMost(1)
+		.addMethod("addCheese()").atMost(1)
 		.addMethod("addTopping(unquietcode.tools.flapi.examples.pizza.DisappearingPizzaExample.Topping topping)").atMost(3)
-		.addMethod("bake()").last()
+		.addMethod("bake()").last(Pizza.class)
 	.build()
+;
 ```
 
 And the corresponding usage:

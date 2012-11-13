@@ -4,8 +4,6 @@ Let's build a calculator! Using the built-in `BigInteger` class we can easily co
 Descriptor descriptor = Flapi.builder()
 	.setDescriptorName("Calculator")
 	.setPackage("unquietcode.tools.flapi.examples.calculator.builder")
-	.setReturnType(ObjectWrapper.class)
-	.enableCondensedClassNames(true)
 	.setStartingMethodName("begin")
 
 	.startBlock("Calculation", "$(int startingValue)").last()
@@ -17,7 +15,7 @@ Descriptor descriptor = Flapi.builder()
 		.addMethod("mod(int value)").any()
 		.addMethod("abs()").any()
 
-		.addMethod("equals()").last()
+		.addMethod("equals()").last(ObjectWrapper.class)
 	.endBlock()
 .build();
 ```
