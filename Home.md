@@ -8,13 +8,29 @@ Flapi is now a stable release, with all of the important features implemented. P
 ## [Getting Started](https://github.com/UnquietCode/Flapi/wiki/Getting-Started)
 You can grab the latest jar from [the repository](https://github.com/UnquietCode/Flapi/tree/master/lib).
 
-If you are using Maven you can also use the following repository and dependency in your POM file:
-** MAVEN **
+If you are using Maven you can also use the following repository and dependency to your POM file:
+```
+<repositories>
+  <repository>
+		<id>uqc</id>
+		<name>UnquietCode Repository</name>
+		<url>http://www.unquietcode.com/maven/releases</url>
+	</repository>
+</repositories>
+
+...
+
+<dependency>
+    <groupId>unquietcode.tools.flapi</groupId>
+    <artifactId>flapi</artifactId>
+    <version>0.2</version>
+</dependency>
+```
 
 ## What's New?
 Version 0.2 is out and includes bugfixes, a rearchitecture of the underlying code generation logic, and a few
 changes to the API. New features include multiple return values and implicit terminals. See the
-[Release Notes](v0_2) for the full details. As well, the [House Builder example](House-Builder-Example) 
+[Release Notes](https://github.com/UnquietCode/Flapi/wiki/v0_2) for the full details. As well, the [House Builder example](https://github.com/UnquietCode/Flapi/wiki/House-Builder-Example) 
 demonstrates both implicit terminals and returning multiple values.
 
 ## [Examples](https://github.com/UnquietCode/Flapi/wiki/Examples)
