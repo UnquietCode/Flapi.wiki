@@ -2,24 +2,22 @@ Builders are well suited for working with nested operations, and Flapi provides 
 
 ### The Descriptor
 ```java
-Descriptor builder =
-	DescriptorGenerator.create(new DescriptorHelperImpl())
-		.setPackage("unquietcode.tools.flapi.examples.xhtml.builder")
-		.setStartingMethodName("createDocument")
-		.setDescriptorName("XHTML")
+Descriptor builder = Flapi.builder()
+	.setPackage("unquietcode.tools.flapi.examples.xhtml.builder")
+	.setStartingMethodName("createDocument")
+	.setDescriptorName("XHTML")
 
+	.addMethod("addComment(String comment)").any()
+	.addMethod("done()").last(Document.class)
+
+	.startBlock("Element", "startElement(String tagName)").any()
+		.addMethod("setValue(String value)").atMost(1)
+		.addMethod("addAttribute(String key, String value)").any()
 		.addMethod("addComment(String comment)").any()
-		.addMethod("done()").last(Document.class)
-
-		.startBlock("Element", "startElement(String tagName)").any()
-			.addMethod("setValue(String value)").atMost(1)
-			.addMethod("addAttribute(String key, String value)").any()
-			.addMethod("addComment(String comment)").any()
-			.addMethod("endElement()").last()
-			.addBlockReference("Element", "startElement(String tagName)").any()
-		.endBlock()
-	.build()
-;
+		.addMethod("endElement()").last()
+		.addBlockReference("Element", "startElement(String tagName)").any()
+	.endBlock()
+.build();
 ```
 
 We have one block, called `Element`. Each element can have any number of elements inside of it, just as in XML. We can provide text values of the element once, any number of attributes, and any number of comments.
@@ -102,19 +100,19 @@ public class ElementHelperImpl implements ElementHelper {
 ### Usage
 Here, a sample usage building an XML representation of a book library:
 ```java
-	Document doc = XHTMLGenerator.createDocument(new XHTMLHelperImpl())
-		.addComment("This is a list of books in my library.")
-		.startElement("books")
-			.startElement("book")
-				.addAttribute("ISBN", "978-0375703768")
-				.setValue("House of Leaves")
-			.endElement()
-			.startElement("book")
-				.addAttribute("ISBN", "978-0399533457")
-				.setValue("The Cloudspotter's Guide")
-			.endElement()
+Document doc = XHTMLGenerator.createDocument(new XHTMLHelperImpl())
+	.addComment("This is a list of books in my library.")
+	.startElement("books")
+		.startElement("book")
+			.addAttribute("ISBN", "978-0375703768")
+			.setValue("House of Leaves")
 		.endElement()
-	.done();
+		.startElement("book")
+			.addAttribute("ISBN", "978-0399533457")
+			.setValue("The Cloudspotter's Guide")
+		.endElement()
+	.endElement()
+.done();
 ```
 
 Which corresponds to the following output when the document is written to a stream:
@@ -129,20 +127,20 @@ Which corresponds to the following output when the document is written to a stre
 Now, it is certainly not required that each method be called in a chain. Every method returns a typed value, and so it is possible to break up the chain to perform repeated operations. In the next usage, I'm iterating a list and creating elements each time, then going back to finish the document.
 
 ```java
-	Document doc;
-	ElementBuilder_setValue<XHTMLBuilder<Document>> movies
-		= XHTMLGenerator.createDocument(new XHTMLHelperImpl())
-		.addComment("This is a list of movies in my library.")
-		.startElement("movies");
+Document doc;
+ElementBuilder_setValue<XHTMLBuilder<Document>> movies
+	= XHTMLGenerator.createDocument(new XHTMLHelperImpl())
+	.addComment("This is a list of movies in my library.")
+	.startElement("movies");
 
-	for (Movie movie : getMovieList()) {
-		movies.startElement(movie.mediaType)
-		.setValue(movie.title)
-		.endElement();
-	}
+for (Movie movie : getMovieList()) {
+	movies.startElement(movie.mediaType)
+	.setValue(movie.title)
+	.endElement();
+}
 
-	doc = movies.endElement().done();
-	printDocument(doc);
+doc = movies.endElement().done();
+printDocument(doc);
 ```
 
 ...which creates this document:

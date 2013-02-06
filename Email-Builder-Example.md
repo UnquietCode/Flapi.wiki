@@ -2,22 +2,20 @@ The email builder showcases a few important concepts, including dynamic methods 
 
 The descriptor looks like this:
 ```java
-Descriptor builder =
-	DescriptorGenerator.create(new DescriptorHelperImpl())
-		.setPackage("unquietcode.tools.flapi.examples.email.builder")
-		.setStartingMethodName("compose")
-		.setDescriptorName("Email")
+Descriptor builder = Flapi.builder()
+	.setPackage("unquietcode.tools.flapi.examples.email.builder")
+	.setStartingMethodName("compose")
+	.setDescriptorName("Email")
 
-		.addMethod("subject(String subject)").atMost(1)
-		.addMethod("addRecipient(String emailAddress)").atLeast(1)
-		.addMethod("sender(String emailAddress)").exactly(1)
-		.addMethod("addCC(String emailAddress)").any()
-		.addMethod("addBCC(String emailAddress)").any()
-		.addMethod("body(String text)").atMost(1)
-		.addMethod("addAttachment(java.io.File file)").any()
-		.addMethod("send()").last(EmailMessage.class)
-	.build()
-;
+	.addMethod("subject(String subject)").atMost(1)
+	.addMethod("addRecipient(String emailAddress)").atLeast(1)
+	.addMethod("sender(String emailAddress)").exactly(1)
+	.addMethod("addCC(String emailAddress)").any()
+	.addMethod("addBCC(String emailAddress)").any()
+	.addMethod("body(String text)").atMost(1)
+	.addMethod("addAttachment(java.io.File file)").any()
+	.addMethod("send()").last(EmailMessage.class)
+.build();
 ```
 
 The methods can be mapped to the following table listing their allowed invocations in the builder:
