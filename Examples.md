@@ -6,5 +6,6 @@ Current examples, with some additional information:
 * [Calculator](Calculator-Example) - a simple builder, and a wrapper class for using it
 * [XHTML Builder](XHTML-Builder-Example) - showcases nested blocks
 * [House Builder](House-Builder-Example) - showcases multiple return values and implicit terminals
+* [Piped Process](https://github.com/UnquietCode/Flapi/tree/master/src/test/java/unquietcode/tools/flapi/examples/pipes) - a builder which builds up computation rather than an object
 
 Did you know that Flapi's `DescriptorBuilder` is itself created with Flapi? Look halfway down [this page](Getting-Started) for the descriptor code.
