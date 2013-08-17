@@ -14,16 +14,16 @@ store a flag in your helper and refuse to return another object if called.
 The descriptor:
 ```java
 Descriptor descriptor = Flapi.builder()
-	.setDescriptorName("House")
-	.setPackage("unquietcode.tools.flapi.examples.house.builder")
+    .setDescriptorName("House")
+    .setPackage("unquietcode.tools.flapi.examples.house.builder")
 
-	.startBlock("Wall", "addWall()").last(Wall.class)
-		.addMethod("setColor(java.awt.Color color)").atMost(1)
-		.addMethod("setWidth(double inches)").atMost(1)
-	.endBlock()
+    .startBlock("Wall", "addWall()").last(Wall.class)
+        .addMethod("setColor(java.awt.Color color)").atMost(1)
+        .addMethod("setWidth(double inches)").atMost(1)
+    .endBlock()
 
-	.addMethod("constructExpensiveHouse()").last(ExpensiveHouse.class)
-	.addMethod("constructAffordableHouse()").last(AffordableHouse.class)
+    .addMethod("constructExpensiveHouse()").last(ExpensiveHouse.class)
+    .addMethod("constructAffordableHouse()").last(AffordableHouse.class)
 .build();
 
 ```
@@ -34,19 +34,19 @@ HouseBuilder<Void> houseBuilder = HouseGenerator.create(new HouseHelperImpl());
 
 // using the builder
 Wall wall1 = houseBuilder.addWall()
-	.setWidth(120.35)
-	.setColor(Color.RED)		// implicit terminal
+    .setWidth(120.35)
+    .setColor(Color.RED)              // implicit terminal
 ;
 
 Wall wall2 = houseBuilder.addWall()
-	.setColor(Color.BLACK)
-	.setWidth(87.45)		// implicit terminal
+    .setColor(Color.BLACK)
+    .setWidth(87.45)                  // implicit terminal
 ;
 
 // using both the builder and the object
 Wall wall3 = houseBuilder.addWall()
-	.setColor(Color.BLACK)
-	.setWidth(80.25)
+    .setColor(Color.BLACK)
+    .setWidth(80.25)
 ;
 wall3.isWeightBearing(true);		// this method isn't on the builder
 
