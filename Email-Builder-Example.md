@@ -3,18 +3,18 @@ The email builder showcases a few important concepts, including dynamic methods 
 The descriptor looks like this:
 ```java
 Descriptor builder = Flapi.builder()
-	.setPackage("unquietcode.tools.flapi.examples.email.builder")
-	.setStartingMethodName("compose")
-	.setDescriptorName("Email")
+    .setPackage("unquietcode.tools.flapi.examples.email.builder")
+    .setStartingMethodName("compose")
+    .setDescriptorName("Email")
 
-	.addMethod("subject(String subject)").atMost(1)
-	.addMethod("addRecipient(String emailAddress)").atLeast(1)
-	.addMethod("sender(String emailAddress)").exactly(1)
-	.addMethod("addCC(String emailAddress)").any()
-	.addMethod("addBCC(String emailAddress)").any()
-	.addMethod("body(String text)").atMost(1)
-	.addMethod("addAttachment(java.io.File file)").any()
-	.addMethod("send()").last(EmailMessage.class)
+    .addMethod("subject(String subject)").atMost(1)
+    .addMethod("addRecipient(String emailAddress)").atLeast(1)
+    .addMethod("sender(String emailAddress)").exactly(1)
+    .addMethod("addCC(String emailAddress)").any()
+    .addMethod("addBCC(String emailAddress)").any()
+    .addMethod("body(String text)").atMost(1)
+    .addMethod("addAttachment(java.io.File file)").any()
+    .addMethod("send()").last(EmailMessage.class)
 .build();
 ```
 
@@ -58,11 +58,11 @@ The methods can be mapped to the following table listing their allowed invocatio
 After generating the builder classes and implementing the helpers, we can use it like this:
 ```java
 EmailMessage message = EmailGenerator.compose(new EmailHelperImpl())
-	.sender("iamthewalrus@hotmail.com")
-	.addRecipient("unclebob@unquietcode.com")
-	.subject("Has you seen my bucket?")
-	.body("Dear sir,\nI was wondering, have you seen my bucket? It is small, metallic, somewhat used, " +
-		  "and slightly smells of fish. Please let me know if you have or do ever see it.\n\nThanks!")
+    .sender("iamthewalrus@hotmail.com")
+    .addRecipient("unclebob@unquietcode.com")
+    .subject("Has you seen my bucket?")
+    .body("Dear sir,\nI was wondering, have you seen my bucket? It is small, metallic, somewhat used, " +
+          "and slightly smells of fish. Please let me know if you have or do ever see it.\n\nThanks!")
 .send();
 ```
 
