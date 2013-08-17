@@ -5,15 +5,46 @@ There are several components:
 * The runtime, either included as a dependency ('flapi-runtime') or embedded in your API jar.
 * The 'build-project' POM, which can be made the parent project of your descriptor module. This reduces the amount of configuration you will have to do to a few lines. It includes source and javadoc jar creation, but places them at the end of the build process to allow the generated sources to be included.
 
-
+## With the Parent POM
 Using the parent pom, you only need to do the following in your own project:
 
-1. Create a new module or project for your API.
+1. Create a new module or project for your builder API.
 2. Add Flapi as a 'test' scoped dependency.
 3. Add any other dependencies you need.
 4. Create any support classes you need in src/main.
 5. Create your `DescriptorMaker` implementation in src/test.
 6. Set the flapi.descriptor.class property in your pom to this class.
-7. Run `mvn clean install` to create the jars for your AP
+7. Run `mvn clean install` to create the jars for your API/
 
-An example of this setup is included in the project. See the 'build-test-producer' and 'build-test-consumer' modules.
+An example of this setup is included in the project. See the [build-test-producer](https://github.com/UnquietCode/Flapi/tree/master/flapi-build-test-producer) and [build-test-consumer](https://github.com/UnquietCode/Flapi/tree/master/flapi-build-test-consumer) modules.
+
+The artifact information for the parent pom is as follows:
+```
+<parent>
+    <groupId>unquietcode.tools.flapi</groupId>
+    <artifactId>build-project</artifactId>
+    <version>0.4</version>
+</parent>
+
+## Without the Parent
+If you are unable to make use of the preconfigured parent project, you can just include the plugin directly in your build.
+
+```
+<plugin>
+    <groupId>unquietcode.tools.flapi</groupId>
+    <artifactId>flapi-build-plugin</artifactId>
+    <version>0.4</version>
+    <executions>
+        <execution>
+            <goals>
+                <goal>generate</goal>
+            </goals>
+            <configuration>
+                <descriptorClass>...</descriptorClass>
+	        <sourcesDirectory>...</sourcesDirectory>
+                <includeRuntime>...</includeRuntime>
+            </configuration>
+        </execution>
+    </executions>
+</plugin>
+```
