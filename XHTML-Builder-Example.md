@@ -100,17 +100,18 @@ public class ElementHelperImpl implements ElementHelper {
 Here, a sample usage building an XML representation of a book library:
 ```java
 Document doc = XHTMLGenerator.createDocument(new XHTMLHelperImpl())
-	.addComment("This is a list of books in my library.")
-	.startElement("books")
-		.startElement("book")
-			.addAttribute("ISBN", "978-0375703768")
-			.setValue("House of Leaves")
-		.endElement()
-		.startElement("book")
-			.addAttribute("ISBN", "978-0399533457")
-			.setValue("The Cloudspotter's Guide")
-		.endElement()
-	.endElement()
+    .addComment("This is a list of books in my library.")
+    .startElement("books")
+        .startElement("book")
+            .addAttribute("ISBN", "978-0375703768")
+            .setValue("House of Leaves")
+        .endElement()
+
+        .startElement("book")
+            .addAttribute("ISBN", "978-0399533457")
+            .setValue("The Cloudspotter's Guide")
+        .endElement()
+    .endElement()
 .done();
 ```
 
