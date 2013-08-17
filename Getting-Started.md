@@ -33,59 +33,7 @@ Every descriptor starts with a call to `Flapi.builder()`. This starts a fluent c
 * `addBlockChain(...)` - adds a block chain, which can be comprised of new or referenced blocks
 * `addBlockReference(...)` - adds a block to another block or block chain, referencing it by name
 
-You can check out any of the [Examples](Examples) for more information about how to use Flapi descriptors. If you have, then you might have noticed that the `DescriptorBuilder` itself looks strangely familiar. That's because the builder is created by Flapi for its own use! (This is akin to the way a compiler is bootstrapped and eventually made to compile itself.) That builder is fairly complex, and showcases some of the features of a Flapi descriptor.
-
-```java
-Descriptor builder =
-	DescriptorGenerator.create(new DescriptorHelperImpl())
-		.setPackage("unquietcode.tools.flapi.builder")
-		.setStartingMethodName("create")
-		.setDescriptorName("Descriptor")
-
-		.addMethod("setPackage(String packageName)").exactly(1)
-		.addMethod("setDescriptorName(String descriptorName)").exactly(1)
-		.addMethod("setStartingMethodName(String methodName)").atMost(1)
-		.addMethod("setReturnType(Class returnType)").atMost(1)
-		.addMethod("enableCondensedClassNames()").atMost(1)
-		.addMethod("build()").last(Descriptor.class)
-
-		.startBlock("Method", "addMethod(String methodSignature)").any()
-			.addMethod("exactly(int num)").last()
-			.addMethod("any()").last()
-			.addMethod("last()").last()
-			.addMethod("last(Class returnType)").last()
-			.addMethod("atLeast(int num)").last()
-			.addMethod("atMost(int num)").last()
-			.addMethod("between(int atLeast, int atMost)").last()
-
-			.startBlock("BlockChain", "addBlockChain()").atMost(1)
-				.addMethod("addBlockReference(String blockName)").last()
-				.addBlockReference("Block", "startBlock(String blockName)").last()
-				.addBlockReference("BlockChain", "addBlockChain()").atMost(1)
-			.endBlock()
-		.endBlock()
-
-		.startBlock("Block", "startBlock(String blockName, String methodSignature)")
-			.addBlockChain()
-				.addBlockReference("Method")
-			.any()
-
-			.addMethod("addBlockReference(String blockName, String methodSignature)")
-				.addBlockChain().addBlockReference("Method")
-			.any()
-
-			.addBlockReference("Method", "addMethod(String methodSignature)").any()
-
-			.addBlockReference("Block", "startBlock(String blockName, String methodSignature)")
-				.addBlockChain().addBlockReference("Method")
-			.any()
-
-			.addMethod("endBlock()").last()
-		.endBlock()
-
-	.build()
-;
-```
+You can check out any of the [Examples](Examples) for more information about how to use Flapi descriptors. If you have, then you might have noticed that the `DescriptorBuilder` itself looks strangely familiar. That's because the builder is created by Flapi for its own use! (This is akin to the way a compiler is bootstrapped and eventually made to compile itself.) [That builder](src/main/java/unquietcode/tools/flapi/MainDescriptor.java) is fairly complex, and showcases some of the features of a Flapi descriptor.
 
 # Implementing the Helpers
 As mentioned, Flapi creates only the interfaces for the helpers. The next step is to implement these in such a way as to support the behavior of your builder. This means, primarily, that you must assist in instantiating any helpers needed and store them in the `ObjectWrapper` method parameters provided. However, any other logic and behavior is entirely up to the developer. It is possible to create any number of implementations based on the helper interfaces, supporting various behaviors using the same builder interfaces.
