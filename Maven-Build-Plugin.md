@@ -19,17 +19,18 @@ Using the parent pom, you only need to do the following in your own project:
 An example of this setup is included in the project. See the [build-test-producer](https://github.com/UnquietCode/Flapi/tree/master/flapi-build-test-producer) and [build-test-consumer](https://github.com/UnquietCode/Flapi/tree/master/flapi-build-test-consumer) modules.
 
 The artifact information for the parent pom is as follows:
-```
+```xml
 <parent>
     <groupId>unquietcode.tools.flapi</groupId>
     <artifactId>build-project</artifactId>
     <version>0.4</version>
 </parent>
+```
 
 ## Without the Parent
 If you are unable to make use of the preconfigured parent project, you can just include the plugin directly in your build.
 
-```
+```xml
 <plugin>
     <groupId>unquietcode.tools.flapi</groupId>
     <artifactId>flapi-build-plugin</artifactId>
