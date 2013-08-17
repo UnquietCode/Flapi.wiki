@@ -48,7 +48,7 @@ Wall wall3 = houseBuilder.addWall()
     .setColor(Color.BLACK)
     .setWidth(80.25)
 ;
-wall3.isWeightBearing(true);		// this method isn't on the builder
+wall3.isWeightBearing(true);          // this method isn't on the builder
 
 AffordableHouse option1 = houseBuilder.constructAffordableHouse();
 ExpensiveHouse option2 = houseBuilder.constructExpensiveHouse();
