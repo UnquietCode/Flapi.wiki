@@ -25,11 +25,14 @@ The CodeModel library has been replaced with a custom fork called [JCodeModel](h
 ### flapi-runtime
 A new runtime jar is available. It is suggested that you include it as a runtime dependency of your API, however the older style of generating the runtime classes alongside your builder is still supported.
 
-### **Breaking Change** Switch From ObjectWrapper to AtomicReference
+### Maven Plugin
+A maven plugin is available to support building API jars from descriptors on-the-fly at build time. This greatly simplifies things, allowing you to define a module for your builder API which can be consumed by your build or shared with others. See the [wiki page](Maven-Build-Plugin) for more information.
+
+### BREAKING CHANGE - Switched From ObjectWrapper to AtomicReference
 Previously, *Helper interfaces made use of a custom `ObjectWrapper` class to provide new instances. This has been replaced with the JDK `AtomicReference` class. While an annoying change, one of the goals of this project is to require as few additional classes to function as possible. Removing this was an easy win, and fortunately the change in your code is slight, typically just the import statement.
 
-### **Breaking Change** New BlockChainBuilder API
-When creating block chains, the `BlockChainBuilder` API has changed. Instead of creating a chain by prepending C to B to A, it is now possible to declare them as a flat list of A, B, C. This is facilitated by the addition of a `end()` method, which is required to finish constructing the block chain. Again, change is hard but the project is still in the 0._x_ development stage, and sometimes these changes are required.
+### BREAKING CHANGE - New BlockChainBuilder API
+When creating block chains via `addBlockChain()`, the returned `BlockChainBuilder` object's API has changed. Instead of creating a chain by prepending C to B to A, it is now possible to declare them as a flat list of A, B, C. This is facilitated by the addition of a `end()` method, which is required to finish constructing the block chain. Again, change is hard but the project is still in the 0._x_ development stage, and sometimes these changes are required.
 
 ### New Documentation
 A brand new documentation page is available at [http://unquietcode.github.io/Flapi](http://unquietcode.github.io/Flapi). Check it out! 
