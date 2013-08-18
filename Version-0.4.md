@@ -1,20 +1,33 @@
-Flapi 0.3 includes several bugfixes, as well as some new features.
+Flapi 0.4 includes several bugfixes, as well as some new features.
 
-## Javadocs
-Documentation is now available using the `withDocumentation`. Because of this, javadocs have been added to the
-generated Flapi descriptor classes.
+## No more *Impl classes!
+The biggest change is moving from the generated implementation classes to a single JDK proxy. This means that only the interfaces need to be generated for your API. A single, shared runtime is provided, and can even be included with the generated source.
 
-## Deprecation
-Methods can now be marked as @Deprecated, which allows an API to be changed more incrementally.
-Use the `markAsDeprecated(..)` method on descriptor methods to enable this.
+## Triggered Methods
+It is now possible to specify that a method should be 'triggered' to appear by another method. Just use `after(...)` on the method you want to trigger, and tie it via the group number to another method in the block.
 
-## Method Grouping
-Methods which are marked `atMost(..)` can now be grouped together within the same block.
-This means that when one goes, so does the other. Use this in place of unnecessary anonymous blocks.
-The new documentation methods, for example, make use of this.
+## Generics Support
+Where parameters can be specified, generics are now supported. (Sorry, no wildcards or bounded types just yet.)
 
-## Demos and Examples
-A screencast which attempts to explain the basic use of Flapi has been posted [here](http://vimeo.com/58855907/).
+## Enum Selectors
+A list of enum values can be turned into a single method which fans out to those values. No need to import the enum at all when using the generated builder!
+
+## $ Wrapper
+The top level interface in every block now has an alias, `$`. This class extends from the top level and is nested inside of it. Classes which need to know this class previously needed to change with every build. Now the naming can be consistent across generations of your descriptor.
+
+## Builder Partitioning
+The generated classes are now broken up into individual packages for each block.
+
+## Switch from CodeModel to JCodeModel
+The CodeModel library has been replaced with a custom fork called [JCodeModel](https://github.com/UnquietCode/JCodeModel). This version fixes some bugs and adds support for features required by Flapi's code generation components.
+
+## flapi-runtime
+A new runtime jar is available. It is suggested that you include it as a runtime dependency of your API, however the older style of generating the runtime classes alongside your builder is still supported.
+
+## **Breaking Change** Switch from
+
+## New Documentation
+A brand new documentation page is available at [http://unquietcode.github.io/Flapi](http://unquietcode.github.io/Flapi). Check it out! 
 
 As well, a new example has been added, called PipedProcessorExample. This showcases building up computation
 instead of an object, by piping processes together. Find it in the
