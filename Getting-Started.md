@@ -1,4 +1,4 @@
-#### Consider reading with the new [annotated documentation](http://unquietcode.github.io/Flapi) first!
+#### Consider reading the new [annotated documentation](http://unquietcode.github.io/Flapi) first!
 Then come back here if you want a different perspective. :)
 
 # Basic Concepts
