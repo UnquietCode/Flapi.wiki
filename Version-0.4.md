@@ -1,38 +1,38 @@
-Flapi 0.4 includes several bugfixes, as well as some new features.
+Flapi 0.4 includes several bugfixes, as well as a bunch of new features. This release is larger than the rest, and has been a long time coming.
 
-## No more *Impl classes!
+
+### No more *Impl classes!
 The biggest change is moving from the generated implementation classes to a single JDK proxy. This means that only the interfaces need to be generated for your API. A single, shared runtime is provided, and can even be included with the generated source.
 
-## Triggered Methods
+### Triggered Methods
 It is now possible to specify that a method should be 'triggered' to appear by another method. Just use `after(...)` on the method you want to trigger, and tie it via the group number to another method in the block.
 
-## Generics Support
+### Generics Support
 Where parameters can be specified, generics are now supported. (Sorry, no wildcards or bounded types just yet.)
 
-## Enum Selectors
+### Enum Selectors
 A list of enum values can be turned into a single method which fans out to those values. No need to import the enum at all when using the generated builder!
 
-## $ Wrapper
+### $ Wrapper
 The top level interface in every block now has an alias, `$`. This class extends from the top level and is nested inside of it. Classes which need to know this class previously needed to change with every build. Now the naming can be consistent across generations of your descriptor.
 
-## Builder Partitioning
+### Builder Partitioning
 The generated classes are now broken up into individual packages for each block.
 
-## Switch from CodeModel to JCodeModel
+### Switch From CodeModel to JCodeModel
 The CodeModel library has been replaced with a custom fork called [JCodeModel](https://github.com/UnquietCode/JCodeModel). This version fixes some bugs and adds support for features required by Flapi's code generation components.
 
-## flapi-runtime
+### flapi-runtime
 A new runtime jar is available. It is suggested that you include it as a runtime dependency of your API, however the older style of generating the runtime classes alongside your builder is still supported.
 
-## **Breaking Change** Switch from
+### **Breaking Change** Switch From ObjectWrapper to AtomicReference
+Previously, *Helper interfaces made use of a custom `ObjectWrapper` class to provide new instances. This has been replaced with the JDK `AtomicReference` class. While an annoying change, one of the goals of this project is to require as few additional classes to function as possible. Removing this was an easy win, and fortunately the change in your code is slight, typically just the import statement.
 
-## New Documentation
+### **Breaking Change** New BlockChainBuilder API
+When creating block chains, the `BlockChainBuilder` API has changed. Instead of creating a chain by prepending C to B to A, it is now possible to declare them as a flat list of A, B, C. This is facilitated by the addition of a `end()` method, which is required to finish constructing the block chain. Again, change is hard but the project is still in the 0._x_ development stage, and sometimes these changes are required.
+
+### New Documentation
 A brand new documentation page is available at [http://unquietcode.github.io/Flapi](http://unquietcode.github.io/Flapi). Check it out! 
-
-As well, a new example has been added, called PipedProcessorExample. This showcases building up computation
-instead of an object, by piping processes together. Find it in the
-[test directory](https://github.com/UnquietCode/Flapi/tree/master/src/test/java/unquietcode/tools/flapi/examples/pipes).
-
 
 ## Resolved Issues
 
