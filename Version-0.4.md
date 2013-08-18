@@ -1,7 +1,7 @@
 Flapi 0.4 includes several bugfixes, as well as a bunch of new features. This release is larger than the rest, and has been a long time coming.
 
 
-### No more _*_Impl classes!
+### No more *Impl classes!
 The biggest change is moving from the generated implementation classes to a single JDK proxy. This means that only the interfaces need to be generated for your API. A single, shared runtime is provided, and can even be included with the generated source.
 
 ### Triggered Methods
