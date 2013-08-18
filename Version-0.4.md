@@ -24,27 +24,27 @@ instead of an object, by piping processes together. Find it in the
 ## Resolved Issues
 
 ### Bug
-    + [FLAPI-95] - Blocks with no methods should be rejected.
-    + [FLAPI-103] - Top level return types not working as expected.
-    + [FLAPI-105] - Failure to recognize two classes as different, resulting in compiler error.
+    + [FLAPI-28] - Add parsing of type parameters in MethodParser
+    + [FLAPI-127] - Builder names are too verbose.
 
 ### Feature
-    + [FLAPI-49] - Add the ability to annotate builder methods as @Deprecated
-    + [FLAPI-57] - Allow users to add javadoc comments to interface methods.
-    + [FLAPI-102] - Support anonymous blocks.
-    + [FLAPI-111] - Support method grouping.
+    + [FLAPI-126] - Create a wrapper interface to buffer against changes between generations.
+    + [FLAPI-128] - Support for triggered methods.
+    + [FLAPI-129] - Replace generated implementation classes with a single dynamic proxy.
+    + [FLAPI-144] - Maven build plugins
+    + [FLAPI-145] - Support typed enum selectors.
 
 ### Improvement
-    + [FLAPI-20] - Divide the single 'monolithic' package into subpackages, one per block.
-    + [FLAPI-93] - Reject invalid method names in all descriptor methods.
-    + [FLAPI-108] - Avoid name collisions in anonymous blocks.
-    + [FLAPI-115] - Add Javadocs to Flapi builder methods, now that they are available.
+    + [FLAPI-22] - Provide trace logging.
+    + [FLAPI-23] - builder package partitioning
+    + [FLAPI-130] - Switch to custom JCodeModel.
+    + [FLAPI-140] - Remove ObjectWrapper in favor of JDK AtomicReference
+    + [FLAPI-143] - Introduce a flapi-runtime module for the support classes.
+    + [FLAPI-149] - Change BlockChain API
 
 ### Task
-    + [FLAPI-71] - Reorganize BlockGenerator file
-    + [FLAPI-104] - Integrate Travis-CI
-    + [FLAPI-106] - Create demo and screen share.
-    	+ Watch the video [here](http://vimeo.com/58855907)
-    * [FLAPI-123] - Add PipedProcess example to project.
+    + [FLAPI-42] - Enable parameterized types within Flapi methods.
+    + [FLAPI-124] - Add java.util to class search path.
+    + [FLAPI-139] - Create two-column documentation of Flapi features.
 
-The full list of tasks and issues included in the release is available on the project's [JIRA](https://unquietcode.atlassian.net/secure/ReleaseNote.jspa?version=10142&styleName=Text&projectId=10160).
+The full list of tasks and issues included in the release is available on the project's [JIRA](https://unquietcode.atlassian.net/secure/ReleaseNote.jspa?projectId=10160&version=10640).
