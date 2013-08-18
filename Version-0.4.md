@@ -1,7 +1,7 @@
 Flapi 0.4 includes several bugfixes, as well as a bunch of new features. This release is larger than the rest, and has been a long time coming.
 
 
-### No more *Impl classes!
+### No more _*_Impl classes!
 The biggest change is moving from the generated implementation classes to a single JDK proxy. This means that only the interfaces need to be generated for your API. A single, shared runtime is provided, and can even be included with the generated source.
 
 ### Triggered Methods
@@ -14,7 +14,7 @@ Where parameters can be specified, generics are now supported. (Sorry, no wildca
 A list of enum values can be turned into a single method which fans out to those values. No need to import the enum at all when using the generated builder!
 
 ### $ Wrapper
-The top level interface in every block now has an alias, `$`. This class extends from the top level and is nested inside of it. Classes which need to know this class previously needed to change with every build. Now the naming can be consistent across generations of your descriptor.
+The top level interface in every block now has an alias, `$`. This class extends from the top level and is nested inside of it. Classes which need to know this class previously needed to change with every build. Now the naming can be consistent across generations of your descriptor. (Feature suggested by Jiri Jetmar. Thanks!)
 
 ### Builder Partitioning
 The generated classes are now broken up into individual packages for each block.
