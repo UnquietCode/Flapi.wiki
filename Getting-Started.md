@@ -1,3 +1,5 @@
+#### Consider starting with the new [annotated documentation](http://unquietcode.github.io/Flapi) first.
+
 # Basic Concepts
 Flapi builds what is called a **descriptor**, which it then uses to build the Java code model and generate the classes and interfaces of a **builder**. A Descriptor is comprised of **blocks** and **methods**. A block contains methods. Each block can in turn nest other blocks inside of it. Blocks can be reused by using their name later in a `addBlockReference(...)` method, which connects the blocks logically without requiring redefining them.
 
