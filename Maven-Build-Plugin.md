@@ -63,9 +63,9 @@ You may have to add one or both of the following to your build:
 
 <pluginRepositories>
     <pluginRepository>
-            <id>uqc</id>
-            <name>UnquietCode Repository</name>
-            <url>http://www.unquietcode.com/maven/releases</url>
+        <id>uqc</id>
+        <name>UnquietCode Repository</name>
+        <url>http://www.unquietcode.com/maven/releases</url>
     </pluginRepository>
 </pluginRepositories>
 ```
