@@ -6,7 +6,8 @@ Flapi builds what is called a **descriptor**, which it then uses to build the Ja
 
 A method or a block can also include a **block chain**. These are used to attach new or existing blocks to a method (or block constructor), providing a simple chaining mechanism. A block chain must be passed through before the block itself is reached, or the method returns to its parent block.
 
-Flapi also creates **helper** interfaces, which the user can implement to support the builders. As methods are called on the builders, they are called on the helpers. This means, for example, that as the builders transition between blocks their underlying objects can be created and maintained. The initial helper implementation is responsible for instantiating the other helpers, and so Flapi relies of them having been implemented by the user.
+## [Helpers](https://github.com/UnquietCode/Flapi/wiki/Helpers)
+Flapi also creates **helper** interfaces, which the user can implement to support the builders. As methods are called on the builders, they are called on the helpers.
 
 # Invocation Tracking
 Methods have several ways of operating, based on their allowed invocations:
@@ -37,11 +38,6 @@ Every descriptor starts with a call to `Flapi.builder()`. This starts a fluent c
 * `addBlockReference(...)` - adds a block to another block or block chain, referencing it by name
 
 You can check out any of the [Examples](Examples) for more information about how to use Flapi descriptors. If you have, then you might have noticed that the `DescriptorBuilder` itself looks strangely familiar. That's because the builder is created by Flapi for its own use! (This is akin to the way a compiler is bootstrapped and eventually made to compile itself.) [That builder](https://github.com/UnquietCode/Flapi/blob/master/src/main/java/unquietcode/tools/flapi/MainDescriptor.java) is fairly complex, and showcases some of the features of a Flapi descriptor.
-
-# Implementing the Helpers
-As mentioned, Flapi creates only the interfaces for the helpers. The next step is to implement these in such a way as to support the behavior of your builder. This means, primarily, that you must assist in instantiating any helpers needed and store them in the `ObjectWrapper` method parameters provided. However, any other logic and behavior is entirely up to the developer. It is possible to create any number of implementations based on the helper interfaces, supporting various behaviors using the same builder interfaces.
-
-If you decide to modify your descriptor later, the *Helper interfaces will be updated. Your implementations will therefore have to change, but the existing work, the logic behind your builder, is entirely preserved. Upgrades are a snap!
 
 # Summary
 Phew, that was a mouthful! Let's summarize:
