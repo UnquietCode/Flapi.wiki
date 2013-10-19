@@ -12,9 +12,9 @@ Using the parent pom, you only need to do the following in your own project:
 2. Add Flapi as a 'test' scoped dependency.
 3. Add any other dependencies you need.
 4. Create any support classes you need in src/main.
-5. Create your `DescriptorMaker` implementation in src/test.
-6. Set the flapi.descriptor.class property in your pom to this class.
-7. Run `mvn clean install` to create the jars for your API/
+5. Add your `DescriptorMaker` implementations in src/test.
+6. Set the `flapi.descriptor.classes` property in your POM to a comma-separated list of the DescriptorMaker classes.
+7. Run `mvn clean install` to create the jars for your API.
 
 An example of this setup is included in the project. See the [build-test-producer](https://github.com/UnquietCode/Flapi/tree/master/flapi-build-test-producer) and [build-test-consumer](https://github.com/UnquietCode/Flapi/tree/master/flapi-build-test-consumer) modules.
 
@@ -23,7 +23,7 @@ The artifact information for the parent pom is as follows:
 <parent>
     <groupId>unquietcode.tools.flapi</groupId>
     <artifactId>build-project</artifactId>
-    <version>0.4</version>
+    <version>0.5</version>
 </parent>
 ```
 
@@ -34,14 +34,14 @@ If you are unable to make use of the preconfigured parent project, you can just 
 <plugin>
     <groupId>unquietcode.tools.flapi</groupId>
     <artifactId>flapi-build-plugin</artifactId>
-    <version>0.4</version>
+    <version>0.5</version>
     <executions>
         <execution>
             <goals>
                 <goal>generate</goal>
             </goals>
             <configuration>
-                <descriptorClass>...</descriptorClass>
+                <descriptorClasses>...</descriptorClasses>
 	        <sourcesDirectory>...</sourcesDirectory>
                 <includeRuntime>...</includeRuntime>
             </configuration>
