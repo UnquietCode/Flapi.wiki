@@ -1,0 +1,5 @@
+The process of rendering Descriptors to source code creates a few different types of classes...
+
+`$DescriptorName$Generator` -> contains the static method used to get a new instance of your builder (one per descriptor)
+`$BlockName$Helper` -> these are the [Helper interfaces](https://github.com/UnquietCode/Flapi/wiki/Helpers) which need to be implemented for your builder to function (one per block)
+`$BlockName$Builder...` -> interfaces which define the skeleton of your API, containing the useful information like methods, documentation, and the reflective information Flapi needs to execute your builder at runtime (one or more per block)
