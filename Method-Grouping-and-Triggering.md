@@ -1,26 +1,5 @@
 ## Method Groups
-For methods in your API which are not required (those declared with `any()` and `atMost(..)`) it is possible to assign to them a group number. Grouping methods allows for more complicated (A|B) scenarios, where the user might pick one method over another. The first time a method with a group is called, all other methods in the group are removed from play.
-
-In the following example, assume we are writing a file uploader service. The developer could select either to upload from a file or from a stream, but not both. (For the moment, assume that we can't just wrap a file in a FileInputStream). After they make their selection, we want the other option to go away. To accomplish this, we can use method grouping.
-
-```java
-int FILE_OR_STREAM = 1;
-
-Descriptor descriptor = Flapi.builder()
-    .setPackage("unquietcode.tools.flapi.examples")
-    .setDescriptorName("FileUploader")
-
-    .addMethod("fromFile(File file)").atMost(1, FILE_OR_STREAM)
-    .addMethod("fromStream(InputStream stream)").atMost(1, FILE_OR_STREAM)
-    .addMethod("fromStream(InputStream stream, long length)").atMost(1, FILE_OR_STREAM)
-    .addMethod("upload()").last()
-.build();
-
-descriptor.writeToStream(System.out);
-```
-
-In the resulting builder, after `fromFile(..)` is called the `fromStream(..)` method will disappear, and vice versa.
-
+For methods in your API which are not required (those declared with `any()` and `atMost(..)`) it is possible to assign to them to a group. Grouping methods allows for more complicated (A|B) types of scenarios, where the user can pick one method over another, but not both. The first time a method with a group is called, all other methods in the group are removed from play. This is also a convenient way to support method overloading, which is really just 2 or more methods with different signatures which could be called. Flapi's `setReturnType(..)` method is an example of this, being two methods `setReturnType(String)` and `setReturnType(Class)` grouped together. Methods are grouped by calling the `atMost(..)` and `any()` methods accepting an integer group number. 
 
 ## Method Triggering
 Building off of the group numbers, it is also possible to have a method appear _after_ a method in a group has been called. The method will be hidden initially, and will only enter play after its group has been hit for the first time.  This functionality is available to all methods in a block via the `after(int group)` method.
