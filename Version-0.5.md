@@ -1,4 +1,4 @@
-Flapi Version 0.5 has been released!
+Flapi Version 0.5 has been released! Here are the highlights.
 
 ### Grouped any() Methods
 Methods in a descriptor marked as `any()` can now be associated with a group via the `any(int group)` method. This, combined with `atMost(..)`, comprises what is known as [Method Grouping](Method-Grouping-and-Triggering)
