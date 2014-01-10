@@ -1,4 +1,4 @@
-# ! Under Construction !
+Flapi Version 0.5 has been released!
 
 ### Grouped any() Methods
 Methods in a descriptor marked as `any()` can now be associated with a group via the `any(int group)` method. This, combined with `atMost(..)`, comprises what is known as [Method Grouping](Method-Grouping-and-Triggering)
@@ -6,7 +6,7 @@ Methods in a descriptor marked as `any()` can now be associated with a group via
 ### Flapi's builder is no longer in source control!
 The generated source code used by the main descriptor builder is no longer part of the codebase. Instead, it is generated at build time using the maven plugin made available starting with version 0.4. The plugin makes it easier to keep generated code out of your source repositories, and now Flapi itself can reap the benefit. 
 
-### New Flapi Users Group on Google
+### New Flapi User Group on Google
 A user group for Flapi has been created on Google Groups. Feel free to ask questions, leave comments, and otherwise interact with other people using the tool. [Check it out!](https://groups.google.com/forum/#!forum/flapi-users)
 
 ### BREAKING CHANGE - wrapper interface is now 'Start'
