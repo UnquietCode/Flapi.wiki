@@ -1,4 +1,3 @@
-### Modules
 The main Flapi project is broken down into several distinct components.
 
 * `flapi-parent` - the parent project for the whole build
