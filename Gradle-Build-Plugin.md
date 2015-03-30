@@ -78,4 +78,4 @@ flapi {
 ```
 
 ## Run the build.
-Call `gradle build` on your project. The new `flapi` task will be called after the Java compilation completes.
+Calling `gradle build` on your project will cause the new `flapi` task to be executed after the Java compilation task completes.
