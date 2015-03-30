@@ -4,28 +4,45 @@ There are several components:
 * The build plugin, which reads descriptors, generates sources, and compiles them. The plugin can also write out the runtime files so that consumers of your jar do not have to include the runtime jar either as a dependency or transitive dependency.
 * The runtime, either included as a dependency ('flapi-runtime') or embedded in your output sources.
 
-
 An example of this setup is included in the project. See the [build-test-producer](https://github.com/UnquietCode/Flapi/tree/master/flapi-build-test-producer) and [build-test-consumer](https://github.com/UnquietCode/Flapi/tree/master/flapi-build-test-consumer) modules.
 
 
 ## Add the plugin.
-Add to your buildscript.
+Add the plugin to your build script.
 
 ```groovy
 buildscript {
+  repositories {
+    maven {
+      url 'http://www.unquietcode.com/maven/releases'
+    }
+  }
 
+  dependencies {
+    classpath 'unquietcode.tools.flapi:flapi-gradle-plugin:0.8'
+  }
 }
-apply
-```
+apply plugin: 'com.unquietcode.flapi.plugin'```
+
+## Declare dependencies.
+If your descriptor is declared in the same project, you will probably also need to
+explicitly declare a dependency on Flapi. (A common pattern is to have descriptor
+classes built in the test classpath, so they will not be bundled with the jar.)
+
+```groovy
+dependencies {
+  testCompile 'unquietcode.tools.flapi:flapi:0.0-DEVELOPMENT'
+}```
+
 
 ## Configure the task.
 Modify the plugin configuration closure as needed.
 
 ```groovy
 flapi {
+  descriptorClasses = ['unquietcode.tools.flapi.plugin.TestDescriptor']
   includeRuntime = true
-}
-```
+}```
 
 ## Run the build.
 `gradle build`
