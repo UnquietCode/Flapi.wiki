@@ -22,7 +22,8 @@ buildscript {
     classpath 'unquietcode.tools.flapi:flapi-gradle-plugin:0.8'
   }
 }
-apply plugin: 'com.unquietcode.flapi.plugin'```
+apply plugin: 'com.unquietcode.flapi.plugin'
+```
 
 ## Declare dependencies.
 If your descriptor is declared in the same project, you will probably also need to
@@ -32,7 +33,8 @@ classes built in the test classpath, so they will not be bundled with the jar.)
 ```groovy
 dependencies {
   testCompile 'unquietcode.tools.flapi:flapi:0.8'
-}```
+}
+```
 
 
 ## Configure the task.
@@ -47,13 +49,13 @@ flapi {
 
 	/**
 	 * The directory to which the generated classes
-	 * will be written.
+	 * will be written. (default is build/generated-sources)
 	 */
 	String classesDirectory;
 
 	/**
 	 * The directory to which the generated sources
-	 * will be written.
+	 * will be written. (default is src/main/java)
 	 */
 	String sourcesDirectory;
 
@@ -72,8 +74,8 @@ flapi {
 	 * If true, the sources will be compiled and written.
 	 */
 	boolean writeClasses = true
-}```
+}
+```
 
 ## Run the build.
-`gradle build`
-The new `flapi` task will be called after the Java compilation completes.
+Call `gradle build` on your project. The new `flapi` task will be called after the Java compilation completes.
