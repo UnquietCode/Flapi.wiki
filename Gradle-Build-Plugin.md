@@ -31,7 +31,7 @@ classes built in the test classpath, so they will not be bundled with the jar.)
 
 ```groovy
 dependencies {
-  testCompile 'unquietcode.tools.flapi:flapi:0.0-DEVELOPMENT'
+  testCompile 'unquietcode.tools.flapi:flapi:0.8'
 }```
 
 
@@ -40,8 +40,38 @@ Modify the plugin configuration closure as needed.
 
 ```groovy
 flapi {
-  descriptorClasses = ['unquietcode.tools.flapi.plugin.TestDescriptor']
-  includeRuntime = true
+	/**
+	 * The list of {@link unquietcode.tools.flapi.DescriptorMaker} classes.
+	 */
+	String[] descriptorClasses;
+
+	/**
+	 * The directory to which the generated classes
+	 * will be written.
+	 */
+	String classesDirectory;
+
+	/**
+	 * The directory to which the generated sources
+	 * will be written.
+	 */
+	String sourcesDirectory;
+
+	/**
+	 * If true, the runtime classes will be written
+	 * out alongside the generated classes.
+	 */
+	boolean includeRuntime = true
+
+	/**
+	 * If true, the sources will be written.
+	 */
+	boolean writeSources = true
+
+	/**
+	 * If true, the sources will be compiled and written.
+	 */
+	boolean writeClasses = true
 }```
 
 ## Run the build.
