@@ -42,8 +42,9 @@ Modify the plugin configuration closure as needed.
 
 ```groovy
 flapi {
+
 	/**
-	 * The list of {@link unquietcode.tools.flapi.DescriptorMaker} classes.
+	 * The list of DescriptorMaker} classes to process.
 	 */
 	String[] descriptorClasses;
 
