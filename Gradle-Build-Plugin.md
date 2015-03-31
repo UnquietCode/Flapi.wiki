@@ -44,7 +44,7 @@ Modify the plugin configuration closure as needed.
 flapi {
 
 	/**
-	 * The list of DescriptorMaker} classes to process.
+	 * The list of DescriptorMaker classes to process.
 	 */
 	String[] descriptorClasses;
 
