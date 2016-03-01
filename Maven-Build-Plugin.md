@@ -3,7 +3,7 @@ Starting with version 0.4, a maven build plugin is available. This allows you to
 There are several components:
 * The build plugin, which reads descriptors, generates sources, and compiles them. The plugin can also write out the runtime files so that consumers of your jar do not have to include the runtime jar either as a dependency or transitive dependency.
 * The runtime, either included as a dependency ('flapi-runtime') or embedded in your API jar.
-* The 'build-project' POM, which can be made the parent project of your descriptor module. This reduces the amount of configuration you will have to do to a few lines. It includes source and javadoc jar creation, but places them at the end of the build process to allow the generated sources to be included.
+* The 'flapi-build-project' POM, which can be made the parent project of your descriptor module. This reduces the amount of configuration you will have to do to a few lines. It includes source and JavaDoc jar creation, but places them at the end of the build process to allow the generated sources to be included.
 
 ## With the Parent POM
 Using the parent pom, you only need to do the following in your own project:
@@ -34,7 +34,7 @@ If you are unable to make use of the preconfigured parent project, you can just 
 <plugin>
     <groupId>unquietcode.tools.flapi</groupId>
     <artifactId>flapi-build-plugin</artifactId>
-    <version>0.5</version>
+    <version>2.0</version>
     <executions>
         <execution>
             <goals>
@@ -48,24 +48,4 @@ If you are unable to make use of the preconfigured parent project, you can just 
         </execution>
     </executions>
 </plugin>
-```
-
-### Can't find the dependencies?
-You may have to add one or both of the following to your build:
-```xml
-<repositories>
-    <repository>
-        <id>uqc</id>
-        <name>UnquietCode Repository</name>
-        <url>http://www.unquietcode.com/maven/releases</url>
-    </repository>
-</repositories>
-
-<pluginRepositories>
-    <pluginRepository>
-        <id>uqc</id>
-        <name>UnquietCode Repository</name>
-        <url>http://www.unquietcode.com/maven/releases</url>
-    </pluginRepository>
-</pluginRepositories>
 ```
