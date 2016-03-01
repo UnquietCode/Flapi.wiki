@@ -1,5 +1,5 @@
 ### Upgrading from 0.x
-Prior to the 1.0 release of Flapi all release versions have been considered 'development versions', where features and patterns were able to change as needed. After eight major releases it felt about time to transition to a stable release. The last development release was `0.8`, and the new `1.0` is mostly about removing deprecated methods and changing names to be compliant with common build tools and repositories.
+Prior to the 1.0 release of Flapi all release versions have been considered 'development versions', where features and patterns were able to change as needed. After eight major releases it felt about time to transition to a stable release. The last development release was `0.8`, and the new `1.0` is mostly about removing deprecated methods and changing names to be compliant with common build tools and repositories. `2.0` makes the jump to Java 8, but without making any other big changes.
 
 #### Group ID has Changed
 The Maven repository group ID has been changed to conform to the Sonatype central repository rules. Previously the high level package name was `unquietcode.tools.flapi` but now it is `com.unquietcode.tools.flapi`. The upshot of making this change is that now Flapi and all of its dependencies are hosted in the Maven central repository.
