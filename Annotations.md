@@ -1,3 +1,2 @@
 # Annotations
-
-More to come. See the [documentation](http://unquietcode.github.io/Flapi/#annotations) section for now.
+Instead of declaring a descriptor using the builder API, you can annotate existing classes using the Flapi annotations and introspect them at runtime. See the [annotations section](http://unquietcode.github.io/Flapi/#annotations) in the documentation for more information.
