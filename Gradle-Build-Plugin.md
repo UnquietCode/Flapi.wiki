@@ -12,14 +12,8 @@ Add the plugin to your build script.
 
 ```groovy
 buildscript {
-  repositories {
-    maven {
-      url 'http://www.unquietcode.com/maven/releases'
-    }
-  }
-
   dependencies {
-    classpath 'unquietcode.tools.flapi:flapi-gradle-plugin:0.8'
+    classpath 'com.unquietcode.tools.flapi:flapi-gradle-plugin:0.8'
   }
 }
 apply plugin: 'com.unquietcode.flapi.plugin'
@@ -32,7 +26,7 @@ classes built in the test classpath, so they will not be bundled with the jar.)
 
 ```groovy
 dependencies {
-  testCompile 'unquietcode.tools.flapi:flapi:0.8'
+  testCompile 'com.unquietcode.tools.flapi:flapi:0.8'
 }
 ```
 
