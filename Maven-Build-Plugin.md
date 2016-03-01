@@ -21,9 +21,9 @@ An example of this setup is included in the project. See the [build-test-produce
 The artifact information for the parent pom is as follows:
 ```xml
 <parent>
-    <groupId>unquietcode.tools.flapi</groupId>
-    <artifactId>build-project</artifactId>
-    <version>0.5</version>
+    <groupId>com.unquietcode.tools.flapi</groupId>
+    <artifactId>flapi-build-project</artifactId>
+    <version>2.0</version>
 </parent>
 ```
 
@@ -32,7 +32,7 @@ If you are unable to make use of the preconfigured parent project, you can just 
 
 ```xml
 <plugin>
-    <groupId>unquietcode.tools.flapi</groupId>
+    <groupId>com.unquietcode.tools.flapi</groupId>
     <artifactId>flapi-build-plugin</artifactId>
     <version>2.0</version>
     <executions>
